@@ -4,5 +4,7 @@ export class PaymentGateway {
   //private IPayPal, private IStripe
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  async payment({ token, amount }): Promise<any> {}
+  async payment(input: { token: string; amount: number }): Promise<any> {
+    void input;
+  }
 }

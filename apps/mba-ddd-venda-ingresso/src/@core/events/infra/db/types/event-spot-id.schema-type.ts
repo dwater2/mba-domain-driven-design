@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Type, Platform, EntityProperty } from '@mikro-orm/core';
 import { EventSpotId } from '../../../domain/entities/event-spot';
 
 export class EventSpotIdSchemaType extends Type<EventSpotId, string> {
   convertToDatabaseValue(
     valueObject: EventSpotId | undefined | null,
-    platform: Platform,
+    _platform: Platform,
   ): string {
     return valueObject instanceof EventSpotId
       ? valueObject.value
@@ -12,11 +13,11 @@ export class EventSpotIdSchemaType extends Type<EventSpotId, string> {
   }
 
   //não funciona para relacionamentos
-  convertToJSValue(value: string, platform: Platform): EventSpotId {
+  convertToJSValue(value: string, _platform: Platform): EventSpotId {
     return new EventSpotId(value);
   }
 
-  getColumnType(prop: EntityProperty, platform: Platform) {
+  getColumnType(_prop: EntityProperty, _platform: Platform) {
     return `varchar(36)`;
   }
 }

@@ -153,21 +153,33 @@ test('cancelling an order releases the spot and notifies the waiting customer', 
 
   await em.clear();
   const foundEvent = await eventRepo.findById(event.id);
-  const foundSection = [...foundEvent!.sections].find((item) =>
+  if (!foundEvent) {
+    throw new Error('Event not found');
+  }
+  const foundSection = [...foundEvent.sections].find((item) =>
     item.id.equals(section.id),
   );
-  const foundSpot = [...foundSection!.spots].find((item) =>
+  if (!foundSection) {
+    throw new Error('Section not found');
+  }
+  const foundSpot = [...foundSection.spots].find((item) =>
     item.id.equals(spot.id),
   );
+  if (!foundSpot) {
+    throw new Error('Spot not found');
+  }
   const foundReservation = await reservationRepo.findById(spot.id);
   const foundWaiting = await waitingRepo.findByEventAndSection(
     event.id,
     section.id,
   );
 
-  expect(foundSpot!.is_reserved).toBe(false);
+  expect(foundSpot.is_reserved).toBe(false);
   expect(foundReservation).toBeNull();
-  expect([...foundWaiting!.entries][0].status).toBe(
+  if (!foundWaiting) {
+    throw new Error('WaitingList not found');
+  }
+  expect([...foundWaiting.entries][0].status).toBe(
     WaitingListEntryStatus.NOTIFIED,
   );
 

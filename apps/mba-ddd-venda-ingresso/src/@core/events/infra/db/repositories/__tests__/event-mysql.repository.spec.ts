@@ -5,7 +5,6 @@ import {
   EventSpotSchema,
   PartnerSchema,
 } from '../../schemas';
-import { Event } from '../../../../domain/entities/event.entity';
 import { EventMysqlRepository } from '../event-mysql.repository';
 import { Partner } from '../../../../domain/entities/partner.entity';
 import { PartnerMysqlRepository } from '../partner-mysql.repository';

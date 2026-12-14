@@ -1,5 +1,4 @@
 import { ApplicationService } from '../../common/application/application.service';
-import { CustomerId } from '../domain/entities/customer.entity';
 import { EventSectionId } from '../domain/entities/event-section';
 import { EventId } from '../domain/entities/event.entity';
 import { WaitingList } from '../domain/entities/waiting-list.entity';

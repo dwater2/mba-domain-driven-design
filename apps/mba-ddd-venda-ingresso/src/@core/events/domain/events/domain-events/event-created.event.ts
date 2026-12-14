@@ -1,5 +1,4 @@
 import { IDomainEvent } from '../../../../common/domain/domain-event';
-import Cpf from '../../../../common/domain/value-objects/cpf.vo';
 import { EventId } from '../../entities/event.entity';
 import { PartnerId } from '../../entities/partner.entity';
 

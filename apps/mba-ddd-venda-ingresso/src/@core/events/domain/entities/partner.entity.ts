@@ -21,8 +21,9 @@ export class Partner extends AggregateRoot {
   id: PartnerId;
   name: string;
 
-  constructor(props: PartnerConstructorProps, id?: PartnerId) {
+  constructor(props: PartnerConstructorProps, _id?: PartnerId) {
     super();
+    void _id;
     this.id =
       typeof props.id === 'string'
         ? new PartnerId(props.id)

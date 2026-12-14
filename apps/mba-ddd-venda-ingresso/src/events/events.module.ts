@@ -44,8 +44,6 @@ import { WaitingListService } from '../@core/events/application/waiting-list.ser
 import { WaitingListsController } from './waiting-lists.controller';
 import { OrderCancelledHandler } from '../@core/events/application/handlers/order-cancelled.handler';
 import { EventSpotReleasedHandler } from '../@core/events/application/handlers/event-spot-released.handler';
-import { OrderCancelled } from '../@core/events/domain/events/domain-events/order-cancelled.event';
-import { EventSpotReleased } from '../@core/events/domain/events/domain-events/event-spot-released.event';
 import { SpotOfferedToWaitingCustomer } from '../@core/events/domain/events/domain-events/spot-offered-to-waiting-customer.event';
 import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../@core/events/domain/events/integration-events/spot-offered-to-waiting-customer.int-events';
 

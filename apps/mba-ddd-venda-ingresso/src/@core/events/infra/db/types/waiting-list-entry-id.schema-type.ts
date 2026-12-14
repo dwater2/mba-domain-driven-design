@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { EntityProperty, Platform, Type } from '@mikro-orm/core';
 import { WaitingListEntryId } from '../../../domain/entities/waiting-list-entry.entity';
 
@@ -7,18 +8,18 @@ export class WaitingListEntryIdSchemaType extends Type<
 > {
   convertToDatabaseValue(
     valueObject: WaitingListEntryId | undefined | null,
-    platform: Platform,
+    _platform: Platform,
   ): string {
     return valueObject instanceof WaitingListEntryId
       ? valueObject.value
       : (valueObject as string);
   }
 
-  convertToJSValue(value: string, platform: Platform): WaitingListEntryId {
+  convertToJSValue(value: string, _platform: Platform): WaitingListEntryId {
     return new WaitingListEntryId(value);
   }
 
-  getColumnType(prop: EntityProperty, platform: Platform) {
+  getColumnType(_prop: EntityProperty, _platform: Platform) {
     return `varchar(36)`;
   }
 }
