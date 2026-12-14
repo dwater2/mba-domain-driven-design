@@ -19,6 +19,7 @@ import { EventAddedSection } from '../events/domain-events/event-added-section.e
 import { EventChangedSectionSection } from '../events/domain-events/event-changed-section-information.event';
 import { EventChangedSpotLocation } from '../events/domain-events/event-changed-spot-location.event';
 import { EventMarkedSportAsReserved } from '../events/domain-events/event-marked-sport-as-reserved.event';
+import { EventSpotReleased } from '../events/domain-events/event-spot-released.event';
 
 export class EventId extends Uuid {}
 
@@ -224,6 +225,21 @@ export class Event extends AggregateRoot {
     section.markSpotAsReserved(command.spot_id);
     this.addEvent(
       new EventMarkedSportAsReserved(this.id, section.id, command.spot_id),
+    );
+  }
+
+  markSpotAsAvailable(command: { spot_id: EventSpotId }) {
+    const section = this.sections.find((item) =>
+      [...item.spots].some((spot) => spot.id.equals(command.spot_id)),
+    );
+
+    if (!section) {
+      throw new Error('Spot not found');
+    }
+
+    section.markSpotAsAvailable(command.spot_id);
+    this.addEvent(
+      new EventSpotReleased(this.id, this.id, section.id, command.spot_id),
     );
   }
 

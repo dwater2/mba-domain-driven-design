@@ -135,6 +135,20 @@ export class EventSection extends Entity {
     spot.markAsReserved();
   }
 
+  markSpotAsAvailable(spot_id: EventSpotId) {
+    const spot = this.spots.find((spot) => spot.id.equals(spot_id));
+    if (!spot) {
+      throw new Error('Spot not found');
+    }
+    spot.markAsAvailable();
+  }
+
+  isSoldOut() {
+    return ![...this.spots].some(
+      (spot) => spot.is_published && !spot.is_reserved,
+    );
+  }
+
   get spots(): ICollection<EventSpot> {
     return this._spots as ICollection<EventSpot>;
   }

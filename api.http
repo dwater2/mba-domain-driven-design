@@ -100,3 +100,22 @@ Content-Type: application/json
     "spot_id": "96298e63-5a38-4352-b97d-322259f10921",
     "card_token": "tok_visa"
 }
+
+###
+POST http://localhost:3000/events/{{event_id}}/sections/{{section_id}}/waiting-list
+Content-Type: application/json
+
+{
+    "customer_id": "{{customer_id}}"
+}
+
+###
+GET http://localhost:3000/events/{{event_id}}/sections/{{section_id}}/waiting-list
+
+###
+@order_id = 00000000-0000-0000-0000-000000000000
+
+POST http://localhost:3000/events/{{event_id}}/orders/{{order_id}}/cancel
+
+###
+GET http://localhost:3000/events/{{event_id}}/sections/{{section_id}}/spots

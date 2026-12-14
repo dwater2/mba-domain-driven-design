@@ -1,9 +1,35 @@
 import { Event } from '../event.entity';
 import { PartnerId } from '../partner.entity';
 import { initOrm } from './helpers';
+import { EventSpotReleased } from '../../events/domain-events/event-spot-released.event';
 
 describe('Event Entity Unit Tests', () => {
   initOrm();
+  test('libera um lugar e registra EventSpotReleased', () => {
+    const event = Event.create({
+      name: 'Evento 1',
+      description: null,
+      date: new Date(),
+      partner_id: new PartnerId(),
+    });
+    event.addSection({
+      name: 'Sessão 1',
+      description: null,
+      total_spots: 1,
+      price: 100,
+    });
+    event.publishAll();
+    const section = [...event.sections][0];
+    const spot = [...section.spots][0];
+    spot.markAsReserved();
+
+    event.markSpotAsAvailable({ spot_id: spot.id });
+
+    expect(spot.is_reserved).toBe(false);
+    expect([...event.events].some(
+      (eventItem) => eventItem instanceof EventSpotReleased,
+    )).toBe(true);
+  });
   it('deve criar um evento', () => {
     const event = Event.create({
       name: 'Evento 1',

@@ -8,6 +8,7 @@ import { IEventRepository } from '../domain/repositories/event-repository.interf
 import { IOrderRepository } from '../domain/repositories/order-repository.interface';
 import { ISpotReservationRepository } from '../domain/repositories/spot-reservation-repository.interface';
 import { PaymentGateway } from './payment.gateway';
+import { ApplicationService } from '../../common/application/application.service';
 
 export class OrderService {
   constructor(
@@ -17,10 +18,27 @@ export class OrderService {
     private spotReservationRepo: ISpotReservationRepository,
     private uow: IUnitOfWork,
     private paymentGateway: PaymentGateway,
+    private applicationService?: ApplicationService,
   ) {}
 
   list() {
     return this.orderRepo.findAll();
+  }
+
+  async cancel(order_id: string) {
+    if (!this.applicationService) {
+      throw new Error('ApplicationService not configured');
+    }
+
+    return this.applicationService.run(async () => {
+      const order = await this.orderRepo.findById(order_id);
+      if (!order) {
+        throw new Error('Order not found');
+      }
+      order.cancel();
+      await this.orderRepo.add(order);
+      return order;
+    });
   }
 
   async create(input: {
