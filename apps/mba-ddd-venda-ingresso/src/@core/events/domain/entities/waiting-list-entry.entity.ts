@@ -38,10 +38,7 @@ export class WaitingListEntry extends Entity {
     this.arrival_order = props.arrival_order;
   }
 
-  static create(
-    customer_id: CustomerId | string,
-    arrival_order: number,
-  ) {
+  static create(customer_id: CustomerId | string, arrival_order: number) {
     return new WaitingListEntry({
       customer_id:
         customer_id instanceof CustomerId

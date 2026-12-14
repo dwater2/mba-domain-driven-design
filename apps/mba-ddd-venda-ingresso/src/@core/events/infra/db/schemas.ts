@@ -14,7 +14,10 @@ import { SpotReservation } from '../../domain/entities/spot-reservation.entity';
 import { Order, OrderStatus } from '../../domain/entities/order.entity';
 import { OrderIdSchemaType } from './types/order-id.schema-type';
 import { WaitingList } from '../../domain/entities/waiting-list.entity';
-import { WaitingListEntry, WaitingListEntryStatus } from '../../domain/entities/waiting-list-entry.entity';
+import {
+  WaitingListEntry,
+  WaitingListEntryStatus,
+} from '../../domain/entities/waiting-list-entry.entity';
 import { WaitingListIdSchemaType } from './types/waiting-list-id.schema-type';
 import { WaitingListEntryIdSchemaType } from './types/waiting-list-entry-id.schema-type';
 

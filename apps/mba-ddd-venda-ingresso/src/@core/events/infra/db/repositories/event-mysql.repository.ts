@@ -23,8 +23,7 @@ export class EventMysqlRepository implements IEventRepository {
   async findByEventSpotId(
     spot_id: string | EventSpotId,
   ): Promise<Event | null> {
-    const id =
-      typeof spot_id === 'string' ? new EventSpotId(spot_id) : spot_id;
+    const id = typeof spot_id === 'string' ? new EventSpotId(spot_id) : spot_id;
     const events = await this.entityManager.find(Event, {});
 
     return (

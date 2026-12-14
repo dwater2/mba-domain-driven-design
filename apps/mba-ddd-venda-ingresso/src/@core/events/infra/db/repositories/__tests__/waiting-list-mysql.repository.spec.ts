@@ -81,15 +81,11 @@ test('WaitingList repository persists entries in arrival order', async () => {
   await em.flush();
   await em.clear();
 
-  const found = await waitingRepo.findByEventAndSection(
-    event.id,
-    section.id,
-  );
+  const found = await waitingRepo.findByEventAndSection(event.id, section.id);
 
   expect(found).not.toBeNull();
   expect([...found!.entries].map((entry) => entry.arrival_order)).toEqual([
-    1,
-    2,
+    1, 2,
   ]);
 
   await orm.close();

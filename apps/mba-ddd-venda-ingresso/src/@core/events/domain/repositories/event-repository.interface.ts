@@ -3,7 +3,5 @@ import { Event } from '../entities/event.entity';
 import { EventSpotId } from '../entities/event-spot';
 
 export interface IEventRepository extends IRepository<Event> {
-  findByEventSpotId(
-    spot_id: EventSpotId | string,
-  ): Promise<Event | null>;
+  findByEventSpotId(spot_id: EventSpotId | string): Promise<Event | null>;
 }

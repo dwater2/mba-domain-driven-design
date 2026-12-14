@@ -28,9 +28,7 @@ export class OrdersController {
   }
 
   @Post(':order_id/cancel')
-  cancel(
-    @Param('order_id') order_id: string,
-  ) {
+  cancel(@Param('order_id') order_id: string) {
     return this.ordersService.cancel(order_id);
   }
 }

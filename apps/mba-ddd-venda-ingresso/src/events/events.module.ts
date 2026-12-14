@@ -95,8 +95,7 @@ import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../@core/events/do
     },
     {
       provide: 'IWaitingListRepository',
-      useFactory: (em: EntityManager) =>
-        new WaitingListMysqlRepository(em),
+      useFactory: (em: EntityManager) => new WaitingListMysqlRepository(em),
       inject: [EntityManager],
     },
     {
@@ -151,12 +150,7 @@ import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../@core/events/do
     },
     {
       provide: WaitingListService,
-      useFactory: (
-        waitingListRepo,
-        customerRepo,
-        eventRepo,
-        appService,
-      ) =>
+      useFactory: (waitingListRepo, customerRepo, eventRepo, appService) =>
         new WaitingListService(
           waitingListRepo,
           customerRepo,
@@ -180,11 +174,7 @@ import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../@core/events/do
     },
     {
       provide: OrderCancelledHandler,
-      useFactory: (
-        eventRepo,
-        spotReservationRepo,
-        domainEventManager,
-      ) =>
+      useFactory: (eventRepo, spotReservationRepo, domainEventManager) =>
         new OrderCancelledHandler(
           eventRepo,
           spotReservationRepo,
@@ -198,14 +188,8 @@ import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../@core/events/do
     },
     {
       provide: EventSpotReleasedHandler,
-      useFactory: (
-        waitingListRepo,
-        domainEventManager,
-      ) =>
-        new EventSpotReleasedHandler(
-          waitingListRepo,
-          domainEventManager,
-        ),
+      useFactory: (waitingListRepo, domainEventManager) =>
+        new EventSpotReleasedHandler(waitingListRepo, domainEventManager),
       inject: ['IWaitingListRepository', DomainEventManager],
     },
   ],
@@ -247,15 +231,17 @@ export class EventsModule implements OnModuleInit {
     );
     OrderCancelledHandler.listensTo().forEach((eventName: string) => {
       this.domainEventManager.register(eventName, async (event) => {
-        const handler: OrderCancelledHandler =
-          await this.moduleRef.resolve(OrderCancelledHandler);
+        const handler: OrderCancelledHandler = await this.moduleRef.resolve(
+          OrderCancelledHandler,
+        );
         await handler.handle(event);
       });
     });
     EventSpotReleasedHandler.listensTo().forEach((eventName: string) => {
       this.domainEventManager.register(eventName, async (event) => {
-        const handler: EventSpotReleasedHandler =
-          await this.moduleRef.resolve(EventSpotReleasedHandler);
+        const handler: EventSpotReleasedHandler = await this.moduleRef.resolve(
+          EventSpotReleasedHandler,
+        );
         await handler.handle(event);
       });
     });

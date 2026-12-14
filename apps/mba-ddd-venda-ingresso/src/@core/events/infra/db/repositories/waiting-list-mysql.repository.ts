@@ -5,9 +5,7 @@ import { WaitingList } from '../../../domain/entities/waiting-list.entity';
 import { WaitingListId } from '../../../domain/entities/waiting-list.entity';
 import { IWaitingListRepository } from '../../../domain/repositories/waiting-list-repository.interface';
 
-export class WaitingListMysqlRepository
-  implements IWaitingListRepository
-{
+export class WaitingListMysqlRepository implements IWaitingListRepository {
   constructor(private entityManager: EntityManager) {}
 
   async add(entity: WaitingList): Promise<void> {
@@ -29,8 +27,7 @@ export class WaitingListMysqlRepository
     section_id: EventSectionId | string,
   ): Promise<WaitingList | null> {
     return this.entityManager.findOne(WaitingList, {
-      event_id:
-        typeof event_id === 'string' ? new EventId(event_id) : event_id,
+      event_id: typeof event_id === 'string' ? new EventId(event_id) : event_id,
       section_id:
         typeof section_id === 'string'
           ? new EventSectionId(section_id)

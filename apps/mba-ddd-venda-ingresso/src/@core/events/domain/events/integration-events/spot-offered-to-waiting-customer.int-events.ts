@@ -15,8 +15,7 @@ export class SpotOfferedToWaitingCustomerIntegrationEvent
   occurred_on: Date;
 
   constructor(domainEvent: SpotOfferedToWaitingCustomer) {
-    this.event_name =
-      SpotOfferedToWaitingCustomerIntegrationEvent.name;
+    this.event_name = SpotOfferedToWaitingCustomerIntegrationEvent.name;
     this.payload = {
       customer_id: domainEvent.customer_id.value,
       event_id: domainEvent.event_id.value,

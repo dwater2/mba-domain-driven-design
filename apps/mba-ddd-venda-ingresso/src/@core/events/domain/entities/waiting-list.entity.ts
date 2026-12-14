@@ -89,9 +89,7 @@ export class WaitingList extends AggregateRoot {
 
   notifyFirstPending(spot_id: EventSpotId | string) {
     const spotId =
-      spot_id instanceof EventSpotId
-        ? spot_id
-        : new EventSpotId(spot_id);
+      spot_id instanceof EventSpotId ? spot_id : new EventSpotId(spot_id);
     const pending = [...this.entries]
       .filter((entry) => entry.status === WaitingListEntryStatus.PENDING)
       .sort((a, b) => a.arrival_order - b.arrival_order);
@@ -119,8 +117,7 @@ export class WaitingList extends AggregateRoot {
   }
 
   set entries(entries: AnyCollection<WaitingListEntry>) {
-    this._entries =
-      MyCollectionFactory.createFrom<WaitingListEntry>(entries);
+    this._entries = MyCollectionFactory.createFrom<WaitingListEntry>(entries);
   }
 
   toJSON() {

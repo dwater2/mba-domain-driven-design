@@ -26,9 +26,11 @@ describe('Event Entity Unit Tests', () => {
     event.markSpotAsAvailable({ spot_id: spot.id });
 
     expect(spot.is_reserved).toBe(false);
-    expect([...event.events].some(
-      (eventItem) => eventItem instanceof EventSpotReleased,
-    )).toBe(true);
+    expect(
+      [...event.events].some(
+        (eventItem) => eventItem instanceof EventSpotReleased,
+      ),
+    ).toBe(true);
   });
   it('deve criar um evento', () => {
     const event = Event.create({

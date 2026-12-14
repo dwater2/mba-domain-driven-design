@@ -43,11 +43,10 @@ export class WaitingListService {
         throw new Error('Section is not sold out');
       }
 
-      let waitingList =
-        await this.waitingListRepo.findByEventAndSection(
-          event.id,
-          section.id,
-        );
+      let waitingList = await this.waitingListRepo.findByEventAndSection(
+        event.id,
+        section.id,
+      );
 
       if (!waitingList) {
         waitingList = WaitingList.create({
@@ -63,11 +62,10 @@ export class WaitingListService {
   }
 
   async list(event_id: string, section_id: string) {
-    const waitingList =
-      await this.waitingListRepo.findByEventAndSection(
-        new EventId(event_id),
-        new EventSectionId(section_id),
-      );
+    const waitingList = await this.waitingListRepo.findByEventAndSection(
+      new EventId(event_id),
+      new EventSectionId(section_id),
+    );
 
     if (!waitingList) {
       return [];

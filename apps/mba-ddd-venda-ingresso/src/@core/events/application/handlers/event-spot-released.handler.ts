@@ -10,11 +10,10 @@ export class EventSpotReleasedHandler implements IDomainEventHandler {
   ) {}
 
   async handle(event: EventSpotReleased): Promise<void> {
-    const waitingList =
-      await this.waitingListRepo.findByEventAndSection(
-        event.event_id,
-        event.section_id,
-      );
+    const waitingList = await this.waitingListRepo.findByEventAndSection(
+      event.event_id,
+      event.section_id,
+    );
 
     if (!waitingList) {
       return;

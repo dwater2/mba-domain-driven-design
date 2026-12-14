@@ -133,10 +133,9 @@ test('cancelling an order releases the spot and notifies the waiting customer', 
   domainEventManager.register(
     EventSpotReleased.name,
     (released: EventSpotReleased) =>
-      new EventSpotReleasedHandler(
-        waitingRepo,
-        domainEventManager,
-      ).handle(released),
+      new EventSpotReleasedHandler(waitingRepo, domainEventManager).handle(
+        released,
+      ),
   );
 
   const appService = new ApplicationService(uow, domainEventManager);
