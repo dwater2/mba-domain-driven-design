@@ -31,6 +31,8 @@ import { OrderCancelled } from '../domain/events/domain-events/order-cancelled.e
 import { EventSpotReleased } from '../domain/events/domain-events/event-spot-released.event';
 import { OrderCancelledHandler } from './handlers/order-cancelled.handler';
 import { EventSpotReleasedHandler } from './handlers/event-spot-released.handler';
+import { SpotOfferedToWaitingCustomer } from '../domain/events/domain-events/spot-offered-to-waiting-customer.event';
+import { SpotOfferedToWaitingCustomerIntegrationEvent } from '../domain/events/integration-events/spot-offered-to-waiting-customer.int-events';
 
 test('cancelling an order releases the spot and notifies the waiting customer', async () => {
   const orm = await MikroORM.init<MySqlDriver>({
@@ -64,6 +66,17 @@ test('cancelling an order releases the spot and notifies the waiting customer', 
   const orderRepo = new OrderMysqlRepository(em);
   const reservationRepo = new SpotReservationMysqlRepository(em);
   const waitingRepo = new WaitingListMysqlRepository(em);
+  let integrationPayload:
+    | SpotOfferedToWaitingCustomerIntegrationEvent['payload']
+    | undefined;
+  domainEventManager.registerForIntegrationEvent(
+    SpotOfferedToWaitingCustomer.name,
+    (event: SpotOfferedToWaitingCustomer) => {
+      integrationPayload = new SpotOfferedToWaitingCustomerIntegrationEvent(
+        event,
+      ).payload;
+    },
+  );
 
   const customerA = Customer.create({
     name: 'Customer A',
@@ -182,6 +195,12 @@ test('cancelling an order releases the spot and notifies the waiting customer', 
   expect([...foundWaiting.entries][0].status).toBe(
     WaitingListEntryStatus.NOTIFIED,
   );
+  expect(integrationPayload).toEqual({
+    customer_id: customerB.id.value,
+    event_id: event.id.value,
+    section_id: section.id.value,
+    spot_id: spot.id.value,
+  });
 
   await orm.close();
 });
